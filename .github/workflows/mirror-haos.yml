@@ -1,4 +1,4 @@
-name: Mirror HAOS QCOW2
+name: Mirror HAOS QCOW2 (Multi-Mirror)
 
 on:
   workflow_dispatch:
@@ -7,14 +7,38 @@ jobs:
   download:
     runs-on: ubuntu-latest
     steps:
-      - name: Download HAOS QCOW2
+      - name: Download original GitHub asset
         run: |
-          wget -O haos_ova-15.2.qcow2.xz \
-            https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz
+          wget -O haos_ova-15.2.original.qcow2.xz \
+            https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz || true
 
-      - name: Upload artifact
+      - name: Upload original artifact
         uses: actions/upload-artifact@v4
         with:
-          name: haos_ova-15.2.qcow2.xz
-          path: haos_ova-15.2.qcow2.xz
+          name: haos_ova-15.2.original.qcow2.xz
+          path: haos_ova-15.2.original.qcow2.xz
+          retention-days: 7
+
+      - name: Download via ghproxy.com
+        run: |
+          wget -O haos_ova-15.2.ghproxy.qcow2.xz \
+            https://ghproxy.com/https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz || true
+
+      - name: Upload ghproxy artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: haos_ova-15.2.ghproxy.qcow2.xz
+          path: haos_ova-15.2.ghproxy.qcow2.xz
+          retention-days: 7
+
+      - name: Download via 99988866.xyz proxy
+        run: |
+          wget -O haos_ova-15.2.proxy999.qcow2.xz \
+            https://gh.api.99988866.xyz/https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz || true
+
+      - name: Upload proxy999 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: haos_ova-15.2.proxy999.qcow2.xz
+          path: haos_ova-15.2.proxy999.qcow2.xz
           retention-days: 7
