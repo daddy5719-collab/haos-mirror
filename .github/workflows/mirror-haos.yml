@@ -1,4 +1,4 @@
-name: Mirror HAOS QCOW2 (Multi-Mirror Debug)
+name: Mirror HAOS QCOW2 (FastGit Mirror)
 
 on:
   workflow_dispatch:
@@ -7,51 +7,16 @@ jobs:
   download:
     runs-on: ubuntu-latest
     steps:
-      - name: Debug: show environment
+      - name: Download via FastGit
         run: |
-          echo "Start Debug"
-          uname -a
-          df -h
-          pwd
+          wget -O haos_ova-15.2.fastgit.qcow2.xz \
+            https://download.fastgit.org/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz
 
-      - name: Download original GitHub asset
-        run: |
-          echo "Downloading original..."
-          wget -v -O haos_ova-15.2.original.qcow2.xz \
-            https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz || true
           ls -lh
 
-      - name: Upload original artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: haos_ova-15.2.original.qcow2.xz
-          path: haos_ova-15.2.original.qcow2.xz
-          retention-days: 7
-
-      - name: Download via ghproxy.com
-        run: |
-          echo "Downloading via ghproxy..."
-          wget -v -O haos_ova-15.2.ghproxy.qcow2.xz \
-            https://ghproxy.com/https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz || true
-          ls -lh
-
-      - name: Upload ghproxy artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: haos_ova-15.2.ghproxy.qcow2.xz
-          path: haos_ova-15.2.ghproxy.qcow2.xz
-          retention-days: 7
-
-      - name: Download via 99988866.xyz proxy
-        run: |
-          echo "Downloading via 99988866..."
-          wget -v -O haos_ova-15.2.proxy999.qcow2.xz \
-            https://gh.api.99988866.xyz/https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz || true
-          ls -lh
-
-      - name: Upload proxy999 artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: haos_ova-15.2.proxy999.qcow2.xz
-          path: haos_ova-15.2.proxy999.qcow2.xz
+          name: haos_ova-15.2.fastgit.qcow2.xz
+          path: haos_ova-15.2.fastgit.qcow2.xz
           retention-days: 7
