@@ -1,0 +1,20 @@
+name: Mirror HAOS QCOW2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download HAOS QCOW2
+        run: |
+          wget -O haos_ova-15.2.qcow2.xz \
+            https://github.com/home-assistant/operating-system/releases/download/15.2/haos_ova-15.2.qcow2.xz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: haos_ova-15.2.qcow2.xz
+          path: haos_ova-15.2.qcow2.xz
+          retention-days: 7
